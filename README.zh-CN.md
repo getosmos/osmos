@@ -5,7 +5,7 @@
 <h1 align="center">Osmos</h1>
 
 <p align="center">
-  <strong>os · m · os</strong> — 让 macOS 与 Windows 如“渗透”般无边界融合的跨屏扩展与桌面协同工具
+  <strong>os · m · os</strong> — 让 <strong>macOS、Windows 与 Android / HarmonyOS 平板</strong>如“渗透”般无边界融合的万物跨屏与协同工具
 </p>
 
 <p align="center">
@@ -18,15 +18,16 @@
   </a>
   <img src="https://img.shields.io/badge/macOS-14%2B%20(Universal)-111827?logo=apple" alt="macOS 14+ Universal" />
   <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0EA5E9?logo=windows" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Android%20%2F%20HarmonyOS-8.0%2B%20Tablet-10B981?logo=android" alt="Android 8+ / HarmonyOS Tablet" />
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-6366F1" alt="Bilingual EN/ZH" />
   <img src="https://img.shields.io/badge/Core-Rust%20osmos--core-14B8A6" alt="Rust Core" />
   <img src="https://img.shields.io/badge/Security-X25519%20%2B%20ChaCha20-059669" alt="E2E Encrypted" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/getosmos/osmos/releases/latest">立即下载最新版本</a> ·
+  <a href="https://github.com/getosmos/osmos/releases/latest">立即下载最新版本 (v4.3.6)</a> ·
   <a href="https://github.com/getosmos/osmos/releases">历史版本与更新日志</a> ·
-  <a href="#三步快速安装">快速上手</a> ·
+  <a href="#快速上手">快速上手</a> ·
   <a href="#常见问题-faq">常见问题</a> ·
   <a href="README.md">English Version</a>
 </p>
@@ -38,15 +39,33 @@
 
 ## 为什么是 Osmos？
 
-**Osmos** 取自 *Osmosis*（渗透），也可以拆解为 **`os · m · os`** —— 中间那道折叠的 **`M`**，象征把 macOS 与 Windows 两套操作系统无感桥接在一起。
+**Osmos** 取自 *Osmosis*（渗透），也可以拆解为 **`os · m · os`** —— 中间那道折叠的 **`M`**，象征把 macOS、Windows 以及 Android / HarmonyOS 平板等多端设备无感桥接成一块无缝工作台。
 
-如果你的桌面上同时摆着 Mac 与 Windows 台式机/笔记本，以往往往需要插采集卡、显卡欺骗器，或者在多套软件之间分别折腾远程桌面、键鼠共享与传文件。**Osmos** 用一套纯软件方案把它们融为一台电脑：
+不需要采集卡、不需要显卡欺骗器、不需要登录云端账号，**Osmos** 用一套纯软件方案打通桌面多端：
 
-- **Windows 闲置显示器直接变成 Mac 的高清副屏**，不占用 Windows 本机硬件口以外的额外硬件；
-- **一套键鼠无缝穿梭两台电脑**，副屏使用 `0ms` 本地硬件光标，手感接近原生直连；
-- **单个 Mac 应用窗口可随时拖到 Windows 桌面独立使用**，不用在全屏扩展与单机之间反复切线；
-- **声音、剪贴板、图片与大文件全部局域网/网线直连点对点流转**，无需登录云端账号，不经过任何第三方服务器；
-- **macOS 与 Windows 双端支持中英文一键实时切换**（默认跟随系统语言，无需重启应用即可即时刷新界面）。
+- **多设备万物扩展中心（Multi-Device Hub）**：统一发现与自由连接 Windows 电脑、Android / HarmonyOS 平板，每台设备独立配置扩展屏与画质；
+- **Windows 闲置显示器与平板都能秒变 Mac 扩展屏**，支持局域网无线与千兆网线直连；
+- **无投屏通用控制（Universal Control）**：不用投屏也能直接用 Mac 触控板和键盘操控平板原生应用，并映射 Mac 多指手势；
+- **一套键鼠无缝穿梭全屏**，Windows 副屏 `0ms` 本地硬件光标，平板触摸自动隐藏光标、切回 Mac 触控板自动唤醒；
+- **单个 Mac 应用窗口可随时拖到 Windows 桌面独立使用**（应用窗桥）；
+- **智能按屏音频路由**：支持双向低延迟声音传输，以及「应用在哪个屏幕，哪个屏幕出声」；
+- **macOS 与 Windows 双端中英文一键实时切换**（默认跟随系统语言，无需重启）。
+
+---
+
+## v4.3.6 更新亮点
+
+- **全新多设备中心（Multi-Device Hub）**：重塑主界面与设置结构，统一接入 Windows 电脑、Android / HarmonyOS 平板及未来更多系统，支持按设备自由组合扩展。
+- **Android / HarmonyOS 平板客户端（`Osmos-android-v4.3.6.apk`，应用内置版本 `v4.3.1 Build 56`）**：
+  - 无线扩展屏支持硬件解码、自适应触控手势、平板触摸自动隐藏鼠标 + Mac 触控板自动显示鼠标；
+  - **无投屏通用控制（Universal Control）**：支持 Route A（无障碍模式，免 ADB）与 Route B（ADB Shell 丝滑光标），具备 2 级边缘磁吸防误出、Mac→平板多指手势映射与剪贴板同步。
+- **按屏智能音频路由**：支持双向低延迟音频与动态「应用在哪个屏幕，哪个屏幕出声」。
+- **键鼠丝滑度与拖选/快捷键专项修复**：
+  - 移除 KVM 鼠标热路径中的同步主线程阻塞及拖拽每像素主线程刷新洪水，彻底解决**鼠标移动途中卡顿**与**拖选文字跳选一大块**；
+  - 缓存多屏边界、改用零 TIFF 光标形状哈希检测，大幅降低 CPU 占用；
+  - 补齐方向键/导航键/功能键 `.maskSecondaryFn` 与左右区分的设备级修饰键掩码，修复 macOS **`Control + ←/→`（切换桌面空间）**、`Control + ↑/↓`（调度中心）等系统快捷键。
+- **多屏拓扑防重叠优化**：修复保存过部分设备坐标时新接入的 Windows 显示器可能遮盖 Mac 主屏的问题。
+- **内置 Win 更新包真实版本校验**：Mac 构建新增 `OsmosWin.meta.json` 校验真实 Windows 版本与 `SHA-256`，不再在 Mac 端单独热修后误弹「一键更新 Win 端」横幅。
 
 ---
 
@@ -55,21 +74,22 @@
 - **零硬件超清扩展屏**
   - 原生支持 H.264 与 **HEVC (H.265)** 硬件编解码管线，支持 **1.33× 2K / 1.5× 2.8K / 2.0× 4K 超采样**、锐化（CAS）与全色域（Full Range 0–255）。
   - 提供 **省流流畅 / 均衡办公 / 超清文本 / 发烧无损** 四档一键画质预设，千兆网线直连可跑满 **120fps / 250Mbps**。
-  - 支持 **仅用副屏 / 仅用主屏 / 双屏全开 / 暂停让回 Windows** 四种切换模式，一键把屏幕归还 Windows 打游戏或办公。
-- **双向键鼠 KVM 与 `0ms` 副屏硬件光标**
-  - 可视化多屏拓扑拖拽排布，精准贴合你的真实桌面显示器物理位置。
-  - 边缘衔接防误触与防跨屏误抖动设计，支持快捷键一键紧急取回或暂停跨机键鼠控制。
+  - 支持 **仅用副屏 / 仅用主屏 / 双屏全开 / 暂停让回 Windows** 四种切换模式。
+- **双向键鼠 KVM、通用控制与 `0ms` 硬件光标**
+  - 可视化多屏拓扑拖拽排布，自带全局防重叠保护，贴合真实物理桌面位置。
+  - 零阻塞鼠标热路径、配对拖拽事件与完整 macOS 特殊键/修饰键掩码。
+  - 无投屏直接用 Mac 触控板/键盘操控 Android / HarmonyOS 平板原生应用。
 - **应用窗桥（Window Bridge）**
   - 支持将单个 Mac 应用窗口直接从屏幕连接处拖过去，或按 `⌥⌘W` 一键投送至 Windows 桌面作为独立窗口操作、缩放与最小化，随时一键送回 Mac。
 - **双向剪贴板 & 按需虚拟文件快传**
   - 文本、富文本、截图与文件双向互通；从 Mac 复制超大文件或文件夹到 Windows 时采用**按需懒加载虚拟文件通道**，粘贴瞬间才发起千兆直传，也支持直接跨屏拖放文件。
-- **双向低延迟音频互通**
-  - Mac 系统音频通过 `osmos-core` ADPCM 低延迟编码实时推送到 Windows 扬声器，并支持随扩展屏状态自适应切换静音。
-- **端到端加密与一键同步升级**
-  - 核心通信由双端共享的 Rust 核心库 **`osmos-core`** 驱动，握手采用 **`X25519` 密钥交换**，帧数据采用 **`ChaCha20-Poly1305` AEAD 端到端加密**，并支持 8 位配对码鉴权。
-  - 内置 GitHub Releases 自动检查更新（**`SHA-256` + `Ed25519` 数字签名校验**）；Mac 端升级后，还可在应用内一键通过加密通道远程同步升级已连接的 Windows 端。
+- **双向与按屏智能音频路由**
+  - 通过 `osmos-core` ADPCM 低延迟编码实现双向音频传输，并支持自动静音与「应用在哪个屏幕，哪个屏幕出声」。
+- **端到端加密与一键验签升级**
+  - 核心通信由多端共享的 Rust 核心库 **`osmos-core`** 驱动，握手采用 **`X25519` 密钥交换**，帧数据采用 **`ChaCha20-Poly1305` AEAD 端到端加密**，并支持 8 位配对码鉴权。
+  - 内置 GitHub Releases 自动检查更新（**`SHA-256` + `Ed25519` 数字签名校验**），并准确对比 Windows 包真实版本支持加密通道一键升级。
 - **中英双语实时切换**
-  - Mac 端可在 **「系统与高级 → 界面语言」** 或顶部工具栏直接切换 `跟随系统 / 简体中文 / English`；Windows 端可在右下角托盘菜单 **「Language / 语言」** 随时切换并自动记忆偏好。
+  - Mac 端可在 **「系统与高级 → 界面语言」** 或顶部工具栏切换；Windows 端可在右下角托盘 **「Language / 语言」** 随时切换。
 
 ---
 
@@ -86,9 +106,10 @@
 
 | 文件名 | 适用对象 | 说明 |
 | --- | --- | --- |
-| `Osmos-v3.5.0.zip` | **首次安装推荐（双端完整包）** | 内含 `Mac端/Osmos.app`、`解除系统拦截` 脚本、`Windows端/Osmos.exe` 与部署说明文档 |
-| `Osmos-mac-v3.5.0.zip` | 仅 macOS 更新 | macOS 通用版主程序（Apple Silicon + Intel），内置 Ed25519 验签自动更新 |
-| `Osmos-win-v3.5.0.exe` | 仅 Windows 端 | Windows 10/11 64 位绿色单文件客户端，免安装即开即用 |
+| `Osmos-v4.3.6.zip` | **首次安装推荐（多端完整包）** | 内含 `Mac端/Osmos.app`、`解除系统拦截` 脚本、`Windows端/Osmos.exe`、`Android平板端/Osmos-android.apk` 与部署说明文档 |
+| `Osmos-mac-v4.3.6.zip` | 仅 macOS 更新 | macOS 通用版主程序（Apple Silicon + Intel），内置 Ed25519 验签自动更新 |
+| `Osmos-win-v4.3.6.exe` | 仅 Windows 端 | Windows 10/11 64 位绿色单文件客户端，免安装即开即用 |
+| `Osmos-android-v4.3.6.apk` | Android / HarmonyOS 平板 | 平板端 APK（应用内置版本 `v4.3.1 Build 56`，支持无线扩展屏与通用控制） |
 | `latest.json` | 自动更新清单 | 供应用内置更新器校验 SHA-256 与 Ed25519 数字签名 |
 
 ---
@@ -97,15 +118,16 @@
 
 - **Mac 端**：macOS 14.0（Sonoma）及以上（Apple Silicon M 系列与 Intel 通用）。
 - **Windows 端**：Windows 10 / Windows 11 64 位（自动优先调用 D3D11VA 硬件解码，失败自动回退软解；使用 HEVC 高清模式建议确认系统已安装 **「来自设备制造商的 HEVC 视频扩展」**）。
+- **Android / HarmonyOS 平板端**：Android 8.0+（arm64-v8a）或兼容的鸿蒙平板（支持硬件视频解码）。
 - **网络环境与端口**（同一局域网或千兆网线直连，需放通 Mac 本机防火墙）：
   - `TCP 19840`（主端口，可自定义）：扩展屏视频流、应用窗桥、音频、控制信令与 Win 端同步升级
-  - `TCP 19841`（`主端口 + 1`）：双向键鼠（KVM）、硬件光标与剪贴板
+  - `TCP 19841`（`主端口 + 1`）：双向键鼠（KVM / 通用控制）、硬件光标与剪贴板
   - `TCP 19842`（`主端口 + 2`）：文件快传、按需虚拟文件与跨屏拖放通道
   - `UDP 19843` / Bonjour：局域网零配置自动发现广播
 
 ---
 
-## 三步快速安装
+## 快速上手
 
 ### 1. 安装 Mac 端（`Mac端/Osmos.app`）
 1. 将 **`Osmos.app`** 拖入 Mac 的 **`应用程序`** 文件夹。
@@ -120,9 +142,16 @@
 2. 若出现蓝色 SmartScreen 弹窗，点击 **「更多信息」→「仍要运行」**；防火墙提示请允许接入专用/公用网络。
 3. 默认 `host=` 留空会自动搜索同一局域网的 Mac；若启用了配对码或使用网线直连指定 IP，可在右键托盘 **「连接设置」** 或使用 `配置IP并启动.bat` 填写。
 
-### 3. 开始协同与后续一键升级
-- 首次启动 Mac 端会自动弹出 **4 步新手指引**（随时可点右上角 `?` 重新打开），连接后即可调节扩展屏布局、画质预设与快捷热键。
-- 后续版本更新时，在 Mac 端 **「系统与高级」** 检查更新即可自动校验签名并原地替换升级；连接 Windows 后还可直接点 **「一键更新 Win 端」** 完成双端同步升级。
+### 3. 可选：安装 Android / HarmonyOS 平板端（`Osmos-android-v4.3.6.apk`）
+1. 在平板安装 APK，确保与 Mac 处于同一局域网 Wi-Fi。
+2. 打开应用选择自动发现的 Mac（或手动输入 IP 与配对码），自由选择 **无线扩展屏** 或 **通用控制**。
+3. 开启无投屏 **通用控制**（用 Mac 触控板/键盘直接操控平板原生应用）：
+   - **Route A（免 ADB）**：在平板系统设置中开启 **Osmos 无障碍服务**；
+   - **Route B（可选 ADB Shell 丝滑光标）**：通过 `adb shell` 启动本机输入助手获得更低延迟的指针注入。
+
+### 4. 开始协同与后续升级
+- 首次启动 Mac 端会自动弹出 **4 步新手指引**（随时可点右上角 `?` 重新打开）。
+- 后续版本更新时，在 Mac 端 **「系统与高级」** 检查更新即可自动校验签名并原地替换升级；当存在更高版本的 Windows 客户端时，Mac 端会准确提示并支持 **「一键更新 Win 端」**。
 
 ---
 
@@ -150,6 +179,8 @@
    - **千兆网线直连**：直接用网线连接两台电脑网口后，在 Mac 端选择 **「自动（优先网线）」** 或 **「网线直连」**，即可跑满 `120fps / 250Mbps`。
 4. **Windows 端开启 HEVC 后提示解码失败或黑屏？**
    请确认 Windows 已安装系统或微软商店提供的 **「来自设备制造商的 HEVC 视频扩展」**，或在 Win 托盘菜单切换解码设置 / 在 Mac 端切换为 `H.264` 编码格式。
+5. **在 Windows 键盘按 `Ctrl + ←/→` 没有切换 Mac 桌面空间？**
+   若在 Mac 端开启了 **`Ctrl ⇄ Cmd 互换`**：在 Windows 键盘上按 **`Win + ←/→`** 会映射为 Mac 的 **`Control + ←/→`**（切换桌面空间），按 **`Ctrl + ←/→`** 则映射为 **`Command + ←/→`**（跳行首/行尾）。
 
 ---
 
