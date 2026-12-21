@@ -5,7 +5,7 @@
 <h1 align="center">Osmos</h1>
 
 <p align="center">
-  <strong>os · m · os</strong> — Hardware-free macOS ↔ Windows extended display, bidirectional KVM, window bridge, audio &amp; file osmosis.
+  <strong>os · m · os</strong> — Hardware-free <strong>macOS ↔ Windows &amp; Android / HarmonyOS Tablets</strong> extended display, Universal Control, window bridge, per-display audio &amp; file osmosis.
 </p>
 
 <p align="center">
@@ -18,15 +18,16 @@
   </a>
   <img src="https://img.shields.io/badge/macOS-14%2B%20(Universal)-111827?logo=apple" alt="macOS 14+ Universal" />
   <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0EA5E9?logo=windows" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Android%20%2F%20HarmonyOS-8.0%2B%20Tablet-10B981?logo=android" alt="Android 8+ / HarmonyOS Tablet" />
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-6366F1" alt="Bilingual EN/ZH" />
   <img src="https://img.shields.io/badge/Core-Rust%20osmos--core-14B8A6" alt="Rust Core" />
   <img src="https://img.shields.io/badge/Security-X25519%20%2B%20ChaCha20-059669" alt="E2E Encrypted" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/getosmos/osmos/releases/latest">Download Latest Release</a> ·
+  <a href="https://github.com/getosmos/osmos/releases/latest">Download Latest Release (v4.3.6)</a> ·
   <a href="https://github.com/getosmos/osmos/releases">Releases &amp; Changelog</a> ·
-  <a href="#quick-start-3-steps">Quick Start</a> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="README.zh-CN.md">简体中文文档</a>
 </p>
@@ -38,13 +39,31 @@
 
 ## Why Osmos?
 
-Inspired by *Osmosis*, **Osmos** (`os · m · os`) puts an **`M`** bridge between macOS and Windows so two machines on one desk behave like one cohesive workspace — with **zero HDMI dummy plugs, zero capture cards, and zero cloud accounts**.
+Inspired by *Osmosis*, **Osmos** (`os · m · os`) puts an **`M`** bridge across your desk so **macOS, Windows, and Android / HarmonyOS tablets** behave like one cohesive workspace — with **zero HDMI dummy plugs, zero capture cards, and zero cloud accounts**.
 
-- **Turn idle Windows monitors into native macOS extended displays** over LAN or direct Ethernet;
-- **Share one keyboard & mouse across both OSes**, with `0 ms` local hardware cursor feel on Windows displays;
+- **Multi-Device Hub**: Discover and connect Windows PCs and Android / HarmonyOS tablets side by side, each with independent display toggles and quality profiles;
+- **Turn idle Windows monitors & tablets into native macOS extended displays** over LAN or direct Gigabit Ethernet;
+- **Universal Control without mirroring**: Drive native Android / HarmonyOS tablet apps directly from your Mac trackpad & keyboard with multi-finger gesture mapping;
+- **Share one keyboard & mouse across every screen**, with `0 ms` local hardware cursor feel on Windows displays and automatic cursor hide/wake on tablet touch;
 - **Detach individual Mac app windows onto Windows** via Window Bridge without switching the whole screen;
-- **Stream audio, clipboard, screenshots, and large files peer-to-peer**, directly inside your local network;
-- **Instant English / Simplified Chinese switching** on both macOS and Windows (follows system language by default, or switch live anytime without restarting).
+- **Per-display audio routing**: Bidirectional low-latency audio plus automatic "sound follows whichever screen the app is on" routing;
+- **Instant English / Simplified Chinese switching** on macOS and Windows (follows system language by default, live switch without restarting).
+
+---
+
+## What's New in v4.3.6
+
+- **Multi-Device Hub**: Unified device discovery and per-device settings for Windows PCs and Android / HarmonyOS tablets.
+- **Android / HarmonyOS Tablet Support (`Osmos-android-v4.3.6.apk`, app `v4.3.1 Build 56`)**:
+  - Hardware-decoded wireless extended display with adaptive touch gestures, auto-hide cursor on tablet touch, and auto-wake on Mac trackpad input.
+  - **Headless Universal Control**: Control tablet native apps directly from Mac trackpad/keyboard via **Route A (Accessibility overlay)** or **Route B (ADB shell smooth pointer)**, with 2-stage magnetic edge resistance, Mac-to-tablet gesture mapping, and clipboard sync.
+- **Per-Display Audio Routing**: Bidirectional low-latency audio streaming with dynamic app-follows-screen output switching.
+- **Ultra-Smooth KVM & Text Selection Hotfix**:
+  - Eliminated synchronous main-thread blocking on high-frequency KVM mouse packets and per-pixel drag-probe main-thread flooding — fixing cursor stutter and runaway block text selection;
+  - Added cached display bounds and zero-TIFF cursor shape hashing for lower CPU overhead;
+  - Fixed missing `.maskSecondaryFn` and device-side modifier masks so macOS **`Control + ←/→`** (Switch Spaces), **`Control + ↑/↓`** (Mission Control), navigation keys, and function keys work reliably from Windows keyboards.
+- **Overlap-Free Multi-Display Topology**: Fixed an edge case where newly connected Windows displays could overlap the primary Mac screen in saved layouts.
+- **Accurate Bundled Windows Update Verification**: Mac builds now track the real bundled Windows binary version and `SHA-256` metadata (`OsmosWin.meta.json`), eliminating false-positive sync-update prompts after Mac-only hotfixes.
 
 ---
 
@@ -53,21 +72,22 @@ Inspired by *Osmosis*, **Osmos** (`os · m · os`) puts an **`M`** bridge betwee
 - **Hardware-Free High-DPI Extended Displays**
   - Hardware-accelerated H.264 & **HEVC (H.265)** pipeline supporting **1.33× 2K / 1.5× 2.8K / 2.0× 4K supersampling**, CAS sharpening, and Full Range (0–255) color.
   - Four one-click quality presets (**Data Saver / Balanced / Crisp Text / Lossless Pro**) scaling up to **120 fps / 250 Mbps** over Gigabit Ethernet.
-  - Flexible multi-display layouts (**Extended Only / Mac Primary Only / Dual Extended / Pause Back to Windows**) to yield monitors back to Windows in one click.
-- **Bidirectional KVM & `0 ms` Hardware Cursor**
-  - Interactive visual topology canvas to arrange Mac and Windows screens matching their exact physical placement.
-  - Edge anti-jitter dwell & corner deadzone guards plus instant emergency hotkeys to reclaim or pause cross-device input.
+  - Flexible multi-display layouts (**Extended Only / Mac Primary Only / Dual Extended / Pause Back to Windows**).
+- **Bidirectional KVM, Universal Control & `0 ms` Hardware Cursor**
+  - Visual topology canvas with automatic anti-overlap placement matching your physical desk layout.
+  - Zero-stall mouse hot path, paired drag events, full macOS special-key/modifier masks, and edge anti-jitter guards.
+  - Native Mac trackpad → Android / HarmonyOS tablet Universal Control (Accessibility or ADB shell backend) without screen mirroring.
 - **Window Bridge**
-  - Drag individual Mac application windows directly across the screen edge or press `⌥⌘W` to float them as independent windows on the Windows desktop — resize, minimize, and return them cleanly anytime.
+  - Drag individual Mac application windows across the screen edge or press `⌥⌘W` to float them as independent windows on the Windows desktop — resize, minimize, and return cleanly anytime.
 - **Bidirectional Clipboard & On-Demand Virtual File Osmosis**
   - Sync text, rich content, images, and files both ways; copying massive files/folders from Mac uses a **lazy virtual-file channel** that transfers data only when pasted on Windows, alongside direct cross-screen drag & drop.
-- **Low-Latency Audio Streaming**
-  - Streams macOS system audio via `osmos-core` low-latency ADPCM to Windows speakers with automatic mute handoff when displays are paused.
-- **End-to-End Encrypted Transport & Synced Self-Updates**
+- **Bidirectional & Per-Display Audio Routing**
+  - Low-latency ADPCM streaming via `osmos-core` with automatic mute handoff and per-display routing so audio follows the screen where your app lives.
+- **End-to-End Encrypted Transport & Signed Self-Updates**
   - Powered by the shared Rust core **`osmos-core`**: **`X25519`** key exchange + **`ChaCha20-Poly1305` AEAD** encryption with optional 8-digit pairing code authentication.
-  - Built-in GitHub Releases updater verified locally via **`SHA-256` + `Ed25519` digital signatures**, including one-click remote Windows binary push over the encrypted session.
+  - Built-in GitHub Releases updater verified locally via **`SHA-256` + `Ed25519` digital signatures**, plus accurate one-click encrypted push updates to connected Windows PCs.
 - **Bilingual UI (English / 简体中文)**
-  - Follow OS language automatically, or switch live in **macOS Settings → Language** (and the top toolbar menu) or via the **Windows tray → Language / 语言** submenu.
+  - Follow OS language automatically, or switch live in **macOS Settings → Language** or **Windows tray → Language / 语言**.
 
 ---
 
@@ -84,9 +104,10 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
 
 | File | Audience | Description |
 | --- | --- | --- |
-| `Osmos-v3.5.0.zip` | **Recommended (Full Bundle)** | Contains `Mac端/Osmos.app`, Gatekeeper helper script, `Windows端/Osmos.exe`, and setup guides |
-| `Osmos-mac-v3.5.0.zip` | macOS Update Only | Universal macOS app (Apple Silicon + Intel) for manual or automatic updates |
-| `Osmos-win-v3.5.0.exe` | Windows Client Only | Portable single-file Windows 10/11 x64 binary (no installer required) |
+| `Osmos-v4.3.6.zip` | **Recommended (Full Bundle)** | Contains `Mac端/Osmos.app`, Gatekeeper helper script, `Windows端/Osmos.exe`, `Android平板端/Osmos-android.apk`, and setup guides |
+| `Osmos-mac-v4.3.6.zip` | macOS Update Only | Universal macOS app (Apple Silicon + Intel) for manual or automatic updates |
+| `Osmos-win-v4.3.6.exe` | Windows Client Only | Portable single-file Windows 10/11 x64 binary (no installer required) |
+| `Osmos-android-v4.3.6.apk` | Android / HarmonyOS Tablet | Tablet client APK (internal app version `v4.3.1 Build 56`, supports wireless extended display & Universal Control) |
 | `latest.json` | Update Manifest | Signed metadata (`SHA-256` + `Ed25519`) consumed by the in-app updater |
 
 ---
@@ -95,22 +116,23 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
 
 - **macOS**: macOS 14.0 (Sonoma) or later (Universal: Apple Silicon & Intel).
 - **Windows**: Windows 10 / Windows 11 64-bit (uses D3D11VA hardware decode with automatic software fallback; Microsoft's **HEVC Video Extensions from Device Manufacturer** is recommended for HEVC streams).
+- **Android / HarmonyOS Tablet**: Android 8.0+ (arm64-v8a) or compatible HarmonyOS tablet with hardware video decoding.
 - **Network & Firewall Ports** (same LAN or direct Gigabit Ethernet):
   - `TCP 19840` (configurable base port): Display video stream, Window Bridge, audio, control channel, and remote Windows updates
-  - `TCP 19841` (`base + 1`): Bidirectional KVM input, hardware cursor, and clipboard sync
+  - `TCP 19841` (`base + 1`): Bidirectional KVM / Universal Control input, hardware cursor, and clipboard sync
   - `TCP 19842` (`base + 2`): High-speed file transfer, on-demand virtual files, and drag-and-drop
   - `UDP 19843` / Bonjour: Zero-config LAN auto-discovery
 
 ---
 
-## Quick Start (3 Steps)
+## Quick Start
 
 ### 1. Set Up macOS (`Osmos.app`)
 1. Drag **`Osmos.app`** into your **`Applications`** folder.
 2. **Clear macOS Quarantine on First Launch**: Because this indie build is not notarized with an Apple Developer ID certificate, macOS may warn that the app *"is damaged"* or *"from an unidentified developer"*:
    - Double-click the bundled **`首次打开前-解除系统拦截.command`** helper (or run `xattr -cr /Applications/Osmos.app` in Terminal), then launch **Osmos**.
 3. **Grant Required Permissions**:
-   - Open **System Settings → Privacy & Security**, add and enable **`Osmos`** under both **Screen & System Audio Recording** and **Accessibility**.
+   - Open **System Settings → Privacy & Security**, add and enable **`Osmos`** under **Screen & System Audio Recording** and **Accessibility**.
    - Click **Allow** if prompted for **Local Network** access on macOS 15+.
 
 ### 2. Run Windows Client (`Osmos.exe`)
@@ -118,9 +140,16 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
 2. If Windows SmartScreen appears, click **More info → Run anyway**, and allow private/public network firewall access when prompted.
 3. Leave host blank to auto-discover your Mac on the LAN, or right-click the tray icon → **Connection Settings** to enter a direct Ethernet IP or 8-digit pairing code.
 
-### 3. Connect & Update
+### 3. Optional: Android / HarmonyOS Tablet (`Osmos-android-v4.3.6.apk`)
+1. Install the APK on your tablet and connect to the same Wi-Fi network as your Mac.
+2. Open the app, select your discovered Mac (or enter its IP & pairing code), and choose **Wireless Extended Display** or **Universal Control**.
+3. For headless **Universal Control** (driving native tablet apps with Mac trackpad & keyboard):
+   - **Route A (No ADB)**: Enable the **Osmos Accessibility Service** in tablet system settings.
+   - **Route B (Optional ADB Shell Smooth Pointer)**: Start the local shell input helper via `adb shell` for lower-latency system-level pointer injection.
+
+### 4. Connect & Update
 - First launch opens a **4-step onboarding guide** on Mac (reopen anytime via `?` in the toolbar).
-- Later updates can be checked and applied in-place from **System & Advanced → Check for Updates**, with one-click push to update your connected Windows PC automatically.
+- Later updates can be checked and applied in-place from **System & Advanced → Check for Updates**, with accurate one-click push updates for connected Windows PCs whenever a newer Windows binary is available.
 
 ---
 
@@ -148,6 +177,8 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
    - For **direct Gigabit Ethernet**, connect both ports with an Ethernet cable and set Preferred Link to **Auto (Ethernet First)** or **Direct Ethernet**.
 4. **Windows shows an HEVC decoder error or black screen.**
    Install Microsoft's **HEVC Video Extensions**, or switch Video Codec to **H.264** in Osmos Display & Quality settings.
+5. **Ctrl/Cmd shortcuts like `Control + ←/→` feel swapped from Windows.**
+   When **Ctrl ⇄ Cmd Swap** is enabled on Mac, press **`Win + ←/→`** on the Windows keyboard to send macOS `Control + ←/→` (Switch Spaces), and **`Ctrl + ←/→`** to send `Command + ←/→` (line start/end).
 
 ---
 
