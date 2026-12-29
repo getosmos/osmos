@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/getosmos/osmos/releases/latest">立即下载最新版本 (v4.3.6)</a> ·
+  <a href="https://github.com/getosmos/osmos/releases/latest">立即下载最新版本 (v4.3.11)</a> ·
   <a href="https://github.com/getosmos/osmos/releases">历史版本与更新日志</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#常见问题-faq">常见问题</a> ·
@@ -53,19 +53,17 @@
 
 ---
 
-## v4.3.6 更新亮点
+## v4.3.11 更新亮点
 
-- **全新多设备中心（Multi-Device Hub）**：重塑主界面与设置结构，统一接入 Windows 电脑、Android / HarmonyOS 平板及未来更多系统，支持按设备自由组合扩展。
-- **Android / HarmonyOS 平板客户端（`Osmos-android-v4.3.6.apk`，应用内置版本 `v4.3.1 Build 56`）**：
-  - 无线扩展屏支持硬件解码、自适应触控手势、平板触摸自动隐藏鼠标 + Mac 触控板自动显示鼠标；
-  - **无投屏通用控制（Universal Control）**：支持 Route A（无障碍模式，免 ADB）与 Route B（ADB Shell 丝滑光标），具备 2 级边缘磁吸防误出、Mac→平板多指手势映射与剪贴板同步。
-- **按屏智能音频路由**：支持双向低延迟音频与动态「应用在哪个屏幕，哪个屏幕出声」。
-- **键鼠丝滑度与拖选/快捷键专项修复**：
-  - 移除 KVM 鼠标热路径中的同步主线程阻塞及拖拽每像素主线程刷新洪水，彻底解决**鼠标移动途中卡顿**与**拖选文字跳选一大块**；
-  - 缓存多屏边界、改用零 TIFF 光标形状哈希检测，大幅降低 CPU 占用；
-  - 补齐方向键/导航键/功能键 `.maskSecondaryFn` 与左右区分的设备级修饰键掩码，修复 macOS **`Control + ←/→`（切换桌面空间）**、`Control + ↑/↓`（调度中心）等系统快捷键。
-- **多屏拓扑防重叠优化**：修复保存过部分设备坐标时新接入的 Windows 显示器可能遮盖 Mac 主屏的问题。
-- **内置 Win 更新包真实版本校验**：Mac 构建新增 `OsmosWin.meta.json` 校验真实 Windows 版本与 `SHA-256`，不再在 Mac 端单独热修后误弹「一键更新 Win 端」横幅。
+- **自动检测显示器与智能推荐配置**：自动识别分辨率、刷新率、物理尺寸与横竖屏方向，智能推荐 Retina/HiDPI 缩放、超采样、帧率与码率（4K `2.0x`/`1.5x` HiDPI、高刷、带鱼屏与竖屏换屏即适配）。
+- **单通道异步 Metal 5K → 4K 缩放管线**：采用融合 Catmull-Rom NV12 Metal 内核替代多通道缩放，消除 HiDPI `1.5x` 卡顿并降低 GPU 延迟。
+- **跨屏物理对齐、去重光标与按键粘连修复**：优化异构显示器接缝对齐，消除切换时的双鼠标重叠；注入端改用独立 `.privateState` 事件源并同步 8-bit 修饰键掩码，彻底修复按键粘连问题；主界面按使用优先级重新布局。
+- **全面安全与稳定性加固**：
+  - 实时音频回调升级为无锁无分配 SPSC 环形缓冲；
+  - 新版配对码升级为 26 位 Base32（130-bit 高熵，兼容旧版），局域网发现信标升级为 `v2:` PBKDF2-HMAC-SHA256（20 万轮）并默认抑制短 PIN Wi-Fi 广播；
+  - Windows 自更新强制校验 Ed25519 签名与防回滚，更新源强制 HTTPS，进程启动启用 `LOAD_LIBRARY_SEARCH_SYSTEM32` 防 DLL 劫持；
+  - 文件传输加入 `O_NOFOLLOW` / 重解析点拦截与接收配额，AEAD 篡改包不再推进 `rx_counter` 避免会话失步，并补齐 KVM/视频/剪贴板越界保护。
+- **构建与隐私清理**：清除 Mac、Windows、Android 原生二进制中的调试符号与本机编译路径，移除 Mac 更新包中的 `__MACOSX` 扩展属性残留。
 
 ---
 
@@ -86,7 +84,7 @@
 - **双向与按屏智能音频路由**
   - 通过 `osmos-core` ADPCM 低延迟编码实现双向音频传输，并支持自动静音与「应用在哪个屏幕，哪个屏幕出声」。
 - **端到端加密与一键验签升级**
-  - 核心通信由多端共享的 Rust 核心库 **`osmos-core`** 驱动，握手采用 **`X25519` 密钥交换**，帧数据采用 **`ChaCha20-Poly1305` AEAD 端到端加密**，并支持 8 位配对码鉴权。
+  - 核心通信由多端共享的 Rust 核心库 **`osmos-core`** 驱动，握手采用 **`X25519` 密钥交换**，帧数据采用 **`ChaCha20-Poly1305` AEAD 端到端加密**，并支持高强度配对码鉴权（新版 26 位 Base32，兼容旧版）。
   - 内置 GitHub Releases 自动检查更新（**`SHA-256` + `Ed25519` 数字签名校验**），并准确对比 Windows 包真实版本支持加密通道一键升级。
 - **中英双语实时切换**
   - Mac 端可在 **「系统与高级 → 界面语言」** 或顶部工具栏切换；Windows 端可在右下角托盘 **「Language / 语言」** 随时切换。
@@ -106,10 +104,10 @@
 
 | 文件名 | 适用对象 | 说明 |
 | --- | --- | --- |
-| `Osmos-v4.3.6.zip` | **首次安装推荐（多端完整包）** | 内含 `Mac端/Osmos.app`、`解除系统拦截` 脚本、`Windows端/Osmos.exe`、`Android平板端/Osmos-android.apk` 与部署说明文档 |
-| `Osmos-mac-v4.3.6.zip` | 仅 macOS 更新 | macOS 通用版主程序（Apple Silicon + Intel），内置 Ed25519 验签自动更新 |
-| `Osmos-win-v4.3.6.exe` | 仅 Windows 端 | Windows 10/11 64 位绿色单文件客户端，免安装即开即用 |
-| `Osmos-android-v4.3.6.apk` | Android / HarmonyOS 平板 | 平板端 APK（应用内置版本 `v4.3.1 Build 56`，支持无线扩展屏与通用控制） |
+| `Osmos-v4.3.11.zip` | **首次安装推荐（多端完整包）** | 内含 `Mac端/Osmos.app`、`解除系统拦截` 脚本、`Windows端/Osmos.exe`、`Android平板端/Osmos-android.apk` 与部署说明文档 |
+| `Osmos-mac-v4.3.11.zip` | 仅 macOS 更新 | macOS 通用版主程序（Apple Silicon + Intel），内置 Ed25519 验签自动更新 |
+| `Osmos-win-v4.3.11.exe` | 仅 Windows 端 | Windows 10/11 64 位绿色单文件客户端，免安装即开即用 |
+| `Osmos-android-v4.3.11.apk` | Android / HarmonyOS 平板 | 平板端 APK（应用内置版本 `v4.3.1 Build 56`，支持无线扩展屏与通用控制） |
 | `latest.json` | 自动更新清单 | 供应用内置更新器校验 SHA-256 与 Ed25519 数字签名 |
 
 ---
@@ -142,7 +140,7 @@
 2. 若出现蓝色 SmartScreen 弹窗，点击 **「更多信息」→「仍要运行」**；防火墙提示请允许接入专用/公用网络。
 3. 默认 `host=` 留空会自动搜索同一局域网的 Mac；若启用了配对码或使用网线直连指定 IP，可在右键托盘 **「连接设置」** 或使用 `配置IP并启动.bat` 填写。
 
-### 3. 可选：安装 Android / HarmonyOS 平板端（`Osmos-android-v4.3.6.apk`）
+### 3. 可选：安装 Android / HarmonyOS 平板端（`Osmos-android-v4.3.11.apk`）
 1. 在平板安装 APK，确保与 Mac 处于同一局域网 Wi-Fi。
 2. 打开应用选择自动发现的 Mac（或手动输入 IP 与配对码），自由选择 **无线扩展屏** 或 **通用控制**。
 3. 开启无投屏 **通用控制**（用 Mac 触控板/键盘直接操控平板原生应用）：
