@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/getosmos/osmos/releases/latest">Download Latest Release (v4.3.6)</a> ·
+  <a href="https://github.com/getosmos/osmos/releases/latest">Download Latest Release (v4.3.11)</a> ·
   <a href="https://github.com/getosmos/osmos/releases">Releases &amp; Changelog</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#faq">FAQ</a> ·
@@ -51,19 +51,17 @@ Inspired by *Osmosis*, **Osmos** (`os · m · os`) puts an **`M`** bridge across
 
 ---
 
-## What's New in v4.3.6
+## What's New in v4.3.11
 
-- **Multi-Device Hub**: Unified device discovery and per-device settings for Windows PCs and Android / HarmonyOS tablets.
-- **Android / HarmonyOS Tablet Support (`Osmos-android-v4.3.6.apk`, app `v4.3.1 Build 56`)**:
-  - Hardware-decoded wireless extended display with adaptive touch gestures, auto-hide cursor on tablet touch, and auto-wake on Mac trackpad input.
-  - **Headless Universal Control**: Control tablet native apps directly from Mac trackpad/keyboard via **Route A (Accessibility overlay)** or **Route B (ADB shell smooth pointer)**, with 2-stage magnetic edge resistance, Mac-to-tablet gesture mapping, and clipboard sync.
-- **Per-Display Audio Routing**: Bidirectional low-latency audio streaming with dynamic app-follows-screen output switching.
-- **Ultra-Smooth KVM & Text Selection Hotfix**:
-  - Eliminated synchronous main-thread blocking on high-frequency KVM mouse packets and per-pixel drag-probe main-thread flooding — fixing cursor stutter and runaway block text selection;
-  - Added cached display bounds and zero-TIFF cursor shape hashing for lower CPU overhead;
-  - Fixed missing `.maskSecondaryFn` and device-side modifier masks so macOS **`Control + ←/→`** (Switch Spaces), **`Control + ↑/↓`** (Mission Control), navigation keys, and function keys work reliably from Windows keyboards.
-- **Overlap-Free Multi-Display Topology**: Fixed an edge case where newly connected Windows displays could overlap the primary Mac screen in saved layouts.
-- **Accurate Bundled Windows Update Verification**: Mac builds now track the real bundled Windows binary version and `SHA-256` metadata (`OsmosWin.meta.json`), eliminating false-positive sync-update prompts after Mac-only hotfixes.
+- **Automatic Display Detection & Smart Recommendations**: Detects connected monitor resolution, refresh rate, physical size, and orientation to recommend optimal Retina/HiDPI scaling, supersampling, frame rate, and bitrate (4K `2.0x`/`1.5x` HiDPI, high-refresh, ultrawide, and portrait displays adapt automatically).
+- **Single-Pass Async Metal 5K → 4K Scaler**: Replaced multi-pass scaling with a fused Catmull-Rom NV12 Metal kernel, eliminating HiDPI `1.5x` stutter and lowering GPU latency.
+- **Cross-Monitor Alignment & Input Hotfixes**: Improved physical edge alignment across heterogeneous displays, eliminated dual overlapping cursors during handoff, isolated `.privateState` modifier injection with authoritative 8-bit modifier sync (fixing sticky keys), and redesigned the Control UI by priority.
+- **Comprehensive Security & Stability Hardening**:
+  - Lock-free SPSC real-time audio rings (eliminating RT audio callback locks and allocations);
+  - Upgraded pairing codes to 26-char Base32 (130-bit entropy, legacy compatible) and `v2:` PBKDF2-HMAC-SHA256 (200k-iter) discovery beacon tags (short-PIN Wi-Fi broadcast suppressed);
+  - Mandatory Ed25519 signature + anti-rollback enforcement for Windows self-updates, HTTPS-only update URLs, and `LOAD_LIBRARY_SEARCH_SYSTEM32` DLL hijacking protection;
+  - `O_NOFOLLOW` / reparse-point guards and receive quotas on file transfers, AEAD `rx_counter` desync protection on tampered packets, and bounds checks across KVM/video/clipboard paths.
+- **Build & Privacy Hygiene**: Stripped debug symbols and remapped build paths in Mac, Windows, and Android native binaries, and removed macOS resource-fork metadata from update archives.
 
 ---
 
@@ -84,7 +82,7 @@ Inspired by *Osmosis*, **Osmos** (`os · m · os`) puts an **`M`** bridge across
 - **Bidirectional & Per-Display Audio Routing**
   - Low-latency ADPCM streaming via `osmos-core` with automatic mute handoff and per-display routing so audio follows the screen where your app lives.
 - **End-to-End Encrypted Transport & Signed Self-Updates**
-  - Powered by the shared Rust core **`osmos-core`**: **`X25519`** key exchange + **`ChaCha20-Poly1305` AEAD** encryption with optional 8-digit pairing code authentication.
+  - Powered by the shared Rust core **`osmos-core`**: **`X25519`** key exchange + **`ChaCha20-Poly1305` AEAD** encryption with high-entropy pairing code authentication (26-char Base32, legacy compatible).
   - Built-in GitHub Releases updater verified locally via **`SHA-256` + `Ed25519` digital signatures**, plus accurate one-click encrypted push updates to connected Windows PCs.
 - **Bilingual UI (English / 简体中文)**
   - Follow OS language automatically, or switch live in **macOS Settings → Language** or **Windows tray → Language / 语言**.
@@ -104,10 +102,10 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
 
 | File | Audience | Description |
 | --- | --- | --- |
-| `Osmos-v4.3.6.zip` | **Recommended (Full Bundle)** | Contains `Mac端/Osmos.app`, Gatekeeper helper script, `Windows端/Osmos.exe`, `Android平板端/Osmos-android.apk`, and setup guides |
-| `Osmos-mac-v4.3.6.zip` | macOS Update Only | Universal macOS app (Apple Silicon + Intel) for manual or automatic updates |
-| `Osmos-win-v4.3.6.exe` | Windows Client Only | Portable single-file Windows 10/11 x64 binary (no installer required) |
-| `Osmos-android-v4.3.6.apk` | Android / HarmonyOS Tablet | Tablet client APK (internal app version `v4.3.1 Build 56`, supports wireless extended display & Universal Control) |
+| `Osmos-v4.3.11.zip` | **Recommended (Full Bundle)** | Contains `Mac端/Osmos.app`, Gatekeeper helper script, `Windows端/Osmos.exe`, `Android平板端/Osmos-android.apk`, and setup guides |
+| `Osmos-mac-v4.3.11.zip` | macOS Update Only | Universal macOS app (Apple Silicon + Intel) for manual or automatic updates |
+| `Osmos-win-v4.3.11.exe` | Windows Client Only | Portable single-file Windows 10/11 x64 binary (no installer required) |
+| `Osmos-android-v4.3.11.apk` | Android / HarmonyOS Tablet | Tablet client APK (internal app version `v4.3.1 Build 56`, supports wireless extended display & Universal Control) |
 | `latest.json` | Update Manifest | Signed metadata (`SHA-256` + `Ed25519`) consumed by the in-app updater |
 
 ---
@@ -138,9 +136,9 @@ Get the latest binaries from **[GitHub Releases](https://github.com/getosmos/osm
 ### 2. Run Windows Client (`Osmos.exe`)
 1. Extract **`Osmos.exe`** to a permanent folder and double-click to run (it lives in the Windows system tray).
 2. If Windows SmartScreen appears, click **More info → Run anyway**, and allow private/public network firewall access when prompted.
-3. Leave host blank to auto-discover your Mac on the LAN, or right-click the tray icon → **Connection Settings** to enter a direct Ethernet IP or 8-digit pairing code.
+3. Leave host blank to auto-discover your Mac on the LAN, or right-click the tray icon → **Connection Settings** to enter a direct Ethernet IP or high-entropy pairing code (26-char Base32, legacy compatible).
 
-### 3. Optional: Android / HarmonyOS Tablet (`Osmos-android-v4.3.6.apk`)
+### 3. Optional: Android / HarmonyOS Tablet (`Osmos-android-v4.3.11.apk`)
 1. Install the APK on your tablet and connect to the same Wi-Fi network as your Mac.
 2. Open the app, select your discovered Mac (or enter its IP & pairing code), and choose **Wireless Extended Display** or **Universal Control**.
 3. For headless **Universal Control** (driving native tablet apps with Mac trackpad & keyboard):
